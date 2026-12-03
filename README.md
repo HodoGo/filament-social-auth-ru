@@ -18,3 +18,4 @@
 - [ ] 9. Релиз на Packagist
 
 Дневник разработки: https://blogadminday.ru/
+Посты каждую неделю: https://vk.com/club227650602
