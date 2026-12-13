@@ -15,6 +15,9 @@ use Spatie\LaravelPackageTools\Package;
 use Spatie\LaravelPackageTools\PackageServiceProvider;
 use HodoGo\FilamentSocialAuthRu\Commands\FilamentSocialAuthRuCommand;
 use HodoGo\FilamentSocialAuthRu\Testing\TestsFilamentSocialAuthRu;
+use Illuminate\Support\Facades\Event;
+use SocialiteProviders\Manager\SocialiteWasCalled;
+use SocialiteProviders\Yandex\YandexExtendSocialite;
 
 class FilamentSocialAuthRuServiceProvider extends PackageServiceProvider
 {
@@ -31,6 +34,7 @@ class FilamentSocialAuthRuServiceProvider extends PackageServiceProvider
          */
         $package->name(static::$name)
             ->hasCommands($this->getCommands())
+            ->hasRoute('web')
             ->hasInstallCommand(function (InstallCommand $command) {
                 $command
                     ->publishConfigFile()
@@ -84,6 +88,8 @@ class FilamentSocialAuthRuServiceProvider extends PackageServiceProvider
                 ], 'filament-social-auth-ru-stubs');
             }
         }
+
+        Event::listen(SocialiteWasCalled::class, [YandexExtendSocialite::class, 'handle']);
 
         // Testing
         Testable::mixin(new TestsFilamentSocialAuthRu);
