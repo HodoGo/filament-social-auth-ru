@@ -91,8 +91,11 @@ class FilamentSocialAuthRuServiceProvider extends PackageServiceProvider
 
         Event::listen(SocialiteWasCalled::class, [YandexExtendSocialite::class, 'handle']);
 
+<<<<<<< HEAD
         $this->loadViewsFrom(__DIR__.'/../resources/views', 'social-auth-ru');
 
+=======
+>>>>>>> cae34bfd71f41164af236888b1fccf07614bd7e9
         // Testing
         Testable::mixin(new TestsFilamentSocialAuthRu);
     }
