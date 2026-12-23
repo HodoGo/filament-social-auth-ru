@@ -14,7 +14,10 @@ class FilamentSocialAuthRuPlugin implements Plugin
 
     public function register(Panel $panel): void
     {
-        // Пункт 3 роадмапа: render hooks для кнопок на странице логина
+        $panel->renderHook(
+            'panels::auth.login.form.after',
+            fn () => view('social-auth-ru::login-buttons')
+        );
     }
 
     public function boot(Panel $panel): void
