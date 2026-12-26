@@ -153,8 +153,16 @@ class FilamentSocialAuthRuServiceProvider extends PackageServiceProvider
      */
     protected function getMigrations(): array
     {
-        return [
-            'create_filament-social-auth-ru_table',
-        ];
+        $migrationsPath = $this->package->basePath('/../database/migrations');
+
+    if (!is_dir($migrationsPath)) {
+        return [];
+    }
+   
+    return collect(scandir($migrationsPath))
+        ->filter(fn ($file) => str_ends_with($file, '.php'))
+        ->map(fn ($file) => str_replace('.php', '', $file))
+        ->values()
+        ->toArray();
     }
 }
